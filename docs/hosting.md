@@ -65,6 +65,7 @@ Run only the `circle` service, and forward the address to its port 8080. Set `CI
 | `CIRCLE_DATA` | `data`, in the image `/data` | Where everything is kept |
 | `CIRCLE_BIND` | `127.0.0.1`, in the image `0.0.0.0` | The interface to listen on |
 | `CIRCLE_PORT` | `8080` | The port to listen on |
+| `CIRCLE_SOURCE` | this project's page | Where the source of this server is, linked from every page. Set it if you changed the server: [the licence](../README.md#licence) asks you to offer your source to the people who use it |
 | `CIRCLE_LOG_STREAM` | off | A [tracemark-server](https://github.com/T342guy/tracemark) to send logs to |
 | `CIRCLE_LOG_STREAM_TOKEN` | none | Its token |
 | `TRACEMARK_LOG` | `info` | How much is logged ([Debugging](debugging.md)) |

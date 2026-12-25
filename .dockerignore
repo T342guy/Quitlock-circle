@@ -4,3 +4,5 @@
 !server/build/native
 !containers/health
 !containers/empty
+!LICENSE
+!protocol/LICENSE

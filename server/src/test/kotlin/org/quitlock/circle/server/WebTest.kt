@@ -339,6 +339,15 @@ class WebTest {
     }
 
     @Test
+    fun everyPageOffersItsSource() {
+        val link = """<a href="${Version.SOURCE}">Source code</a>"""
+        // Also to someone not signed in, and when something went wrong.
+        val signedIn = web.browser().apply { signIn("Dana") }
+        val refused = web.browser().post("/sign-in", origin = "https://evil.example")
+        for (page in listOf(signedIn.get("/phones"), web.browser().get("/sign-in"), web.browser().get("/nothing"), refused)) assertContains(page.html, link)
+    }
+
+    @Test
     fun everyAnswerHasTheSafetyHeaders() {
         for (path in listOf("/sign-in", "/assets/circle.js", "/nothing")) {
             val headers = web.browser().get(path).headers

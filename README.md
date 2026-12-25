@@ -59,4 +59,6 @@ Type `help` there. A first round: `join`, accept Sam in the browser, then `sync`
 
 ## Licence
 
-Not chosen yet. It uses QuitLock's core, which is GPL-3.0, so it has to be GPL-3.0 or AGPL-3.0.
+[AGPL-3.0-or-later](LICENSE), except `protocol/`, which is [GPL-3.0-or-later](protocol/LICENSE), like QuitLock, whose app will use it.
+
+You may run it, change it and share it. If you change the server and let others use it, offer them your source: put its address in `CIRCLE_SOURCE`, and every page links to it. An unchanged server already links to this project. Why these two: [Decisions](docs/decisions.md).

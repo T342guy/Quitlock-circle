@@ -32,7 +32,7 @@ enum class Tab { PHONES, REQUESTS, LEADERS, SERVER, ACCOUNT, NONE }
 /** A page with [title] as its heading. */
 fun Visit.page(title: String, tab: Tab = Tab.NONE, status: Int = 200, heading: Boolean = true, block: MAIN.() -> Unit): Answer.Page {
     val notice = takeNotice()
-    return Answer.Page(document(title, group.about.name, { bar(this@page, tab) }) {
+    return Answer.Page(document(title, group.about.name, group.settings.source, { bar(this@page, tab) }) {
         notice?.let { notice(if (it.good) Tone.GOOD else Tone.BAD) { p { +it.text } } }
         if (heading) h1 { +title }
         block()
@@ -40,14 +40,14 @@ fun Visit.page(title: String, tab: Tab = Tab.NONE, status: Int = 200, heading: B
 }
 
 /** A page that says what went wrong. Works without a visit, for requests refused before there is one. */
-fun problemPage(visit: Visit?, title: String, text: String): String =
-    document(title, "QuitLock Circle", { visit?.let { bar(it, Tab.NONE) } }) {
+fun problemPage(source: String, visit: Visit?, title: String, text: String): String =
+    document(title, "QuitLock Circle", source, { visit?.let { bar(it, Tab.NONE) } }) {
         h1 { +title }
         p { +text }
         p { a("/") { +"Back to the start" } }
     }
 
-private fun document(title: String, group: String, bar: FlowContent.() -> Unit, block: MAIN.() -> Unit): String =
+private fun document(title: String, group: String, source: String, bar: FlowContent.() -> Unit, block: MAIN.() -> Unit): String =
     "<!DOCTYPE html>\n" + createHTML(prettyPrint = false).html {
         lang = "en"
         top("$title · $group")
@@ -60,7 +60,12 @@ private fun document(title: String, group: String, bar: FlowContent.() -> Unit, 
             }
             footer {
                 p { +"The phone decides. Nothing here can change one unless its member accepts it there." }
-                p { +"QuitLock Circle ${Version.NAME}" }
+                p {
+                    +"QuitLock Circle ${Version.NAME} · "
+                    // The licence's offer of the source, to everyone who can open a page.
+                    a(source) { +"Source code" }
+                    +" (AGPL-3.0)"
+                }
             }
         }
     }

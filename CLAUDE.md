@@ -15,7 +15,8 @@ QuitLock Circle is a self-hosted server for a group that uses [QuitLock](https:/
 5. **Names are for reading.** Decide by account ID, role and key, never by nickname or title. The real role always shows (`Names.full`).
 6. **QuitLock's source is read, never written.** `:core` is its `android/core`, in place. A rule about bundles, configs or delays comes from there: never copy one here.
 7. **QuitLock's invariants hold** (its `docs/src/design/invariants.md`). There are no alerts, no remote cancel and no reports of what someone browses. If a task seems to need one weakened, stop and ask the owner.
-8. **Never commit keys, tokens, databases or `.env` files.** Test keys come from public labels (`SimKey`).
+8. **`protocol/` is GPL-3.0-or-later, everything else AGPL-3.0-or-later.** QuitLock's app will include `protocol/`. Never move code into it from the rest unless the owner wrote it or its author agrees.
+9. **Never commit keys, tokens, databases or `.env` files.** Test keys come from public labels (`SimKey`).
 
 ## Writing code
 

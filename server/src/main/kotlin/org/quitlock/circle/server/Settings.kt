@@ -2,6 +2,7 @@
 package org.quitlock.circle.server
 
 import org.quitlock.circle.protocol.ServerAddress
+import java.net.URI
 import java.nio.file.Path
 
 data class Settings(
@@ -16,6 +17,11 @@ data class Settings(
     /** A tracemark-server to stream logs to, and its token. Off when null. */
     val logStream: String? = null,
     val logStreamToken: String? = null,
+    /**
+     * Where the source of this very server is. The licence asks whoever runs a
+     * changed one to offer its source to the people who use it.
+     */
+    val source: String = Version.SOURCE,
 ) {
     /** Cookies are marked Secure except when trying the server out on this computer. */
     val secure: Boolean get() = address.url.startsWith("https://")
@@ -37,11 +43,21 @@ data class Settings(
                 behindProxy = value("BEHIND_PROXY")?.let(::yesOrNo) ?: false,
                 logStream = value("LOG_STREAM"),
                 logStreamToken = value("LOG_STREAM_TOKEN"),
+                source = value("SOURCE")?.let(::webAddress) ?: Version.SOURCE,
             )
         }
 
         /** Where everything is kept. All that `backup` and `restore` need to know. */
         fun dataIn(env: Map<String, String>): Path = Path.of(env["CIRCLE_DATA"]?.trim()?.ifEmpty { null } ?: "data")
+
+        /** [text] if it is a link a page can show, and not something else a browser would run. */
+        private fun webAddress(text: String): String {
+            val uri = runCatching { URI(text) }.getOrNull()
+            if (uri?.scheme?.lowercase() !in listOf("https", "http") || uri?.host == null) {
+                throw Problem("CIRCLE_SOURCE is not a web address: $text. It should lead to the source of this server, such as https://example.com/our-circle.")
+            }
+            return text
+        }
 
         private fun yesOrNo(text: String): Boolean = when (text.lowercase()) {
             "yes", "true", "1", "on" -> true

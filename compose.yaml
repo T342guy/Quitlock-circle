@@ -12,6 +12,7 @@ services:
       # Only Caddy can reach the server, so what Caddy says of a caller can be believed.
       CIRCLE_BEHIND_PROXY: "yes"
       TRACEMARK_LOG: ${TRACEMARK_LOG:-info}
+      CIRCLE_SOURCE: ${CIRCLE_SOURCE:-}
     volumes:
       - data:/data
     read_only: true

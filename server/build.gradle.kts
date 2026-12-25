@@ -33,9 +33,11 @@ dependencies {
     testImplementation(project(":simphone"))
 }
 
-tasks.jar {
-    // Shown on the Server page and by `circle version`.
-    manifest { attributes("Implementation-Version" to project.version) }
+tasks.processResources {
+    // For Version.kt: both are in gradle.properties.
+    val about = mapOf("version" to project.version.toString(), "source" to providers.gradleProperty("source").get())
+    inputs.properties(about)
+    filesMatching("circle.properties") { expand(about) }
 }
 
 /**

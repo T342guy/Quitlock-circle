@@ -24,6 +24,8 @@ Why things are the way they are, newest first. Dated, so that a reader knows wha
 
 **SQLite, and pages made on the server.** A group has tens of phones. One file is easy to back up and needs no second container. Pages are plain HTML, which work on any browser, and only signing needs a script. There are no packages from npm.
 
+**AGPL for the server, GPL for `protocol/`.** Chosen by the owner. Running a website is not distributing it, so under the GPL a host could change the server and never say so. The AGPL has them offer the source to the people who use it, who trust it with very private things. It shows nobody that a server was changed, so [trust in the host](hosting.md#before-you-start) still matters. QuitLock's app is GPL and will include `protocol/`, so that folder has the app's licence, and no AGPL terms come with it.
+
 **Rejected: codes by email.** The server would need a mail account, and every member's address. The phone gives the code instead: it already proved who it is.
 
 ## Newest versions

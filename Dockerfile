@@ -17,6 +17,12 @@ COPY --chmod=755 containers/health /app/bin/health
 # A folder this user owns. A new volume starts as a copy of it, owner included.
 COPY --chown=10001:10001 containers/empty/ /data/
 
+# The licences ask for their text to come along.
+COPY LICENSE /app/LICENSE
+COPY protocol/LICENSE /app/LICENSE-protocol
+LABEL org.opencontainers.image.title="QuitLock Circle" \
+    org.opencontainers.image.licenses="AGPL-3.0-or-later AND GPL-3.0-or-later"
+
 ENV PATH="/app/bin:/opt/java/openjdk/bin:/usr/bin:/bin" \
     JAVA_OPTS="-Dorg.sqlite.lib.path=/app/native -XX:-UsePerfData" \
     CIRCLE_BIND=0.0.0.0 \
