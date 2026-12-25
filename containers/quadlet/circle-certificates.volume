@@ -1,0 +1,3 @@
+# HTTPS certificates. Losing them only means getting new ones.
+[Volume]
+VolumeName=circle-certificates

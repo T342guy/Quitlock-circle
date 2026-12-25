@@ -1,0 +1,12 @@
+# QuitLock Circle for Podman and systemd, without Compose (docs/hosting.md).
+# In a pod the containers share one network, and callers keep their own address.
+[Unit]
+Description=QuitLock Circle
+
+[Pod]
+PodName=circle
+PublishPort=80:80
+PublishPort=443:443
+
+[Install]
+WantedBy=default.target

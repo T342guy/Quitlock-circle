@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The QuitLock release whose rules this is built with. Keep image.yml the same.
+  QUITLOCK_REF: v1.0.0-rc4
+
+jobs:
+  check:
+    name: Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: circle
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: circle
+      - uses: actions/checkout@v7
+        with:
+          repository: T342guy/Quitlock
+          ref: ${{ env.QUITLOCK_REF }}
+          path: Quitlock
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "27"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # Third-party actions are pinned to a commit (the tag named after it).
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - run: ./gradlew check :server:container
+      # A test run that skipped everything also ends well, so the counts are shown.
+      - run: python3 scripts/test-counts.py
+      - run: python3 scripts/check-docs.py
+      - name: The image builds, starts and answers
+        run: |
+          docker build -t quitlock-circle .
+          docker run -d --name circle --read-only --cap-drop ALL -e CIRCLE_ADDRESS=https://test.example quitlock-circle
+          for i in $(seq 30); do docker exec circle /app/bin/health && exit 0; sleep 1; done
+          docker logs circle; exit 1

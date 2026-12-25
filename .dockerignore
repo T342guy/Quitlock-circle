@@ -1,0 +1,6 @@
+# Only what the image needs: the built server, and never a data folder.
+*
+!server/build/install/circle
+!server/build/native
+!containers/health
+!containers/empty

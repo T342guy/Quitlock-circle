@@ -1,0 +1,22 @@
+[Unit]
+Description=QuitLock Circle server
+
+[Container]
+ContainerName=circle
+Image=localhost/quitlock-circle:latest
+Pod=circle.pod
+EnvironmentFile=%h/.config/containers/systemd/circle.env
+Environment=CIRCLE_BEHIND_PROXY=yes
+# Only inside the pod: Caddy is the way in.
+Environment=CIRCLE_BIND=127.0.0.1
+Volume=circle-data.volume:/data
+ReadOnly=true
+DropCapability=all
+NoNewPrivileges=true
+HealthCmd=/app/bin/health
+HealthInterval=30s
+HealthStartPeriod=30s
+HealthTimeout=10s
+
+[Service]
+Restart=always

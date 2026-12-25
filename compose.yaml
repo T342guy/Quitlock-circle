@@ -1,0 +1,44 @@
+# QuitLock Circle with HTTPS. Works with `docker compose` and `podman compose`.
+# Copy .env.example to .env and set your address first (docs/hosting.md).
+name: quitlock-circle
+
+services:
+  circle:
+    image: ${CIRCLE_IMAGE:-localhost/quitlock-circle:latest}
+    build: .
+    restart: unless-stopped
+    environment:
+      CIRCLE_ADDRESS: https://${CIRCLE_DOMAIN:?Set CIRCLE_DOMAIN in .env to the address people will use}
+      # Only Caddy can reach the server, so what Caddy says of a caller can be believed.
+      CIRCLE_BEHIND_PROXY: "yes"
+      TRACEMARK_LOG: ${TRACEMARK_LOG:-info}
+    volumes:
+      - data:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "/app/bin/health"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+
+  caddy:
+    image: docker.io/library/caddy:2.11
+    restart: unless-stopped
+    depends_on: [circle]
+    ports:
+      - "${CIRCLE_HTTP_PORT:-80}:80"
+      - "${CIRCLE_HTTPS_PORT:-443}:443"
+    environment:
+      CIRCLE_DOMAIN: ${CIRCLE_DOMAIN}
+      CIRCLE_UPSTREAM: circle:8080
+    volumes:
+      - ./containers/Caddyfile:/etc/caddy/Caddyfile:ro,z
+      # Certificates. Losing them only means getting new ones.
+      - certificates:/data
+
+volumes:
+  data:
+  certificates:

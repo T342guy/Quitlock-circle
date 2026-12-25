@@ -1,0 +1,8 @@
+#!/bin/bash
+# Whether the server answers. The image has no curl, and starting Java for this
+# every half minute would be a waste. Podman ignores HEALTHCHECK in the images it
+# builds, so compose.yaml and the Quadlet file name this script themselves.
+exec 3<>"/dev/tcp/127.0.0.1/${CIRCLE_PORT:-8080}" || exit 1
+printf 'GET /healthz HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3
+read -r -t 5 answer <&3
+[[ "$answer" == *" 200 "* ]]

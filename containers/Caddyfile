@@ -1,0 +1,14 @@
+# HTTPS for QuitLock Circle. Caddy gets and renews the certificate by itself.
+{
+	# No admin endpoint: nothing changes this at run time.
+	admin off
+}
+
+{$CIRCLE_DOMAIN} {
+	encode
+	request_body {
+		max_size 5MB
+	}
+	# Caddy puts the caller's own address in X-Forwarded-For and drops what the caller claimed.
+	reverse_proxy {$CIRCLE_UPSTREAM}
+}
