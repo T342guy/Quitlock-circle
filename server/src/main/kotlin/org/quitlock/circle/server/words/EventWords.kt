@@ -90,6 +90,23 @@ object EventWords {
                 "resuspended" -> "Suspended ${str("package")} again"
                 else -> "Suspended ${str("package")}"
             }
+            "group" -> {
+                val item = when (str("item")) {
+                    "add_leader" -> "a leader as a partner"
+                    "suggestion" -> "a suggested change"
+                    "log_request" -> "a request for the app log"
+                    else -> str("item")
+                }
+                when (str("step")) {
+                    "asked" -> "Asked to join a group"
+                    "joined" -> "Joined a group"
+                    "left" -> "Left the group"
+                    "lost" -> "The link with the group was damaged and is gone"
+                    "accepted" -> "Accepted from the group: $item"
+                    "declined" -> "Declined from the group: $item"
+                    else -> "The group declined or removed this phone"
+                }
+            }
             "update" -> when (str("step")) {
                 "installed" -> "Updated to version ${str("version")}"
                 "outside" -> "Replaced by version ${str("version")} outside QuitLock's own update"
