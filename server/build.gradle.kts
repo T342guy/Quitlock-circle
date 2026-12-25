@@ -56,10 +56,17 @@ val nativeLibraries = tasks.register<Sync>("nativeLibraries") {
     into(layout.buildDirectory.dir("native"))
 }
 
+/** QuitLock's licence, for its modules in the image. Its checkout is outside what the image may copy from. */
+val quitlockLicense = tasks.register<Copy>("quitlockLicense") {
+    from(rootDir.resolve(providers.gradleProperty("quitlock.dir").get()).resolve("LICENSE"))
+    into(layout.buildDirectory.dir("licenses"))
+    rename { "LICENSE-quitlock" }
+}
+
 tasks.register("container") {
     description = "Everything the Dockerfile copies into the image."
     group = "distribution"
-    dependsOn(tasks.installDist, nativeLibraries)
+    dependsOn(tasks.installDist, nativeLibraries, quitlockLicense)
     val dockerfile = rootProject.file("Dockerfile")
     val image = "eclipse-temurin:${libs.versions.java.get()}-jre"
     doLast { check(image in dockerfile.readText()) { "The Dockerfile must start from $image, the Java this is built for (gradle/libs.versions.toml)." } }

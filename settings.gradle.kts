@@ -24,13 +24,18 @@ dependencyResolutionManagement {
 
 rootProject.name = "quitlock-circle"
 
-include(":protocol", ":simphone", ":server")
+include(":simphone", ":server")
 
-// QuitLock's own rules, used where they are and never copied, so the server and
-// the phone cannot disagree about what a change does (docs/decisions.md).
+// QuitLock's own rules, and the messages between a phone and this server, used
+// where they are and never copied, so the server and the phone cannot disagree
+// about what a change does or what a message says (docs/decisions.md).
 val quitlockDir = file(providers.gradleProperty("quitlock.dir").get())
 require(quitlockDir.resolve("android/core/build.gradle.kts").isFile) {
     "QuitLock's source is not at $quitlockDir. Check it out there, or set quitlock.dir (README.md, \"Building\")."
 }
-include(":core")
+require(quitlockDir.resolve("android/circle/build.gradle.kts").isFile) {
+    "QuitLock's source at $quitlockDir has no android/circle. This needs a version after 1.0.0-rc4 (README.md, \"Building\")."
+}
+include(":core", ":protocol")
 project(":core").projectDir = quitlockDir.resolve("android/core")
+project(":protocol").projectDir = quitlockDir.resolve("android/circle")

@@ -77,6 +77,10 @@ class PhoneLinkTest {
         assertIs<ServerReply.Synced>(phone.link.sync())
     }
 
+    /** Accept what the inbox shows as [id]. */
+    private fun accept(id: String, pin: String): Accepted =
+        phone.link.accept(assertNotNull(phone.link.state).inbox.first { it.id == id }, pin)
+
     private fun addDana(id: String = "a1", key: SimKey = danaKey) =
         Item(id, Item.Kind.ADD_LEADER, dana.id, Bytes(key.bundle(Payloads.addPartner(deviceId, key.publicKey, phone.clock.wallMs()))))
 
@@ -89,7 +93,7 @@ class PhoneLinkTest {
         joined()
         server.items = listOf(addDana())
         phone.link.sync()
-        assertIs<Accepted.Done>(phone.link.accept("a1", "123456"))
+        assertIs<Accepted.Done>(accept("a1", "123456"))
         phone.link.sync()
         phone.clock.skip(1000)
     }
@@ -118,7 +122,7 @@ class PhoneLinkTest {
         joined()
         server.items = listOf(addDana())
         phone.link.sync()
-        assertIs<Accepted.NotApproved>(phone.link.accept("a1", "000000"))
+        assertIs<Accepted.NotApproved>(accept("a1", "000000"))
         assertNull(phone.waitingType)
         assertEquals(1, phone.link.state?.inbox?.size)
     }
@@ -154,13 +158,13 @@ class PhoneLinkTest {
         phone.arm()
         server.items = listOf(suggest("s1", phone.config.copy(delayTier = DelayTier.VERY_LONG)))
         phone.link.sync()
-        phone.link.accept("s1", "123456")
+        accept("s1", "123456")
         assertEquals(DelayTier.VERY_LONG, phone.config.delayTier)
 
         phone.clock.skip(1000)
         server.items = listOf(suggest("s2", phone.config.copy(delayTier = DelayTier.SHORT)))
         phone.link.sync()
-        val done = assertIs<Accepted.Done>(phone.link.accept("s2", "123456"))
+        val done = assertIs<Accepted.Done>(accept("s2", "123456"))
         assertEquals("delayed", done.result.effect)
         phone.skip(DelayTier.VERY_LONG.millis - 1)
         assertEquals(DelayTier.VERY_LONG, phone.config.delayTier)

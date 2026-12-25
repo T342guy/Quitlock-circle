@@ -4,18 +4,18 @@ Guidance for AI coding agents, and a quick start for anyone, working in this rep
 
 ## What this is
 
-QuitLock Circle is a self-hosted server for a group that uses [QuitLock](https://quitlock.org). Read `README.md` and `docs/protocol.md` first. It handles very private information about people who trusted a group with it. Work carefully.
+QuitLock Circle is a self-hosted server for a group that uses [QuitLock](https://quitlock.org). Read `README.md`, `docs/protocol.md` and QuitLock's `docs/src/protocol/group-server.md` first. It handles very private information about people who trusted a group with it. Work carefully.
 
 ## Hard rules
 
-1. **The phone decides.** Nothing here may apply, loosen or cancel a change. What the server sends reaches QuitLock's acceptance path only after the member accepts it on the phone. The one exception adds leaders' signatures to the exact change already waiting there (`docs/protocol.md`, "On the phone").
+1. **The phone decides.** Nothing here may apply, loosen or cancel a change. What the server sends reaches QuitLock's acceptance path only after the member accepts it on the phone. The one exception adds leaders' signatures to the exact change already waiting there (QuitLock's `docs/src/protocol/group-server.md`, "On the phone").
 2. **Joining is the member's own act, and leaving works at once,** without approval, and deletes the phone's data from the server.
 3. **Leaders' private keys never reach the server.** They are made and used in the browser, and the recovery phrase is shown only there.
 4. **Every signature is verified before it is stored,** and everything that comes back from a browser is checked again, as if it had been made up.
 5. **Names are for reading.** Decide by account ID, role and key, never by nickname or title. The real role always shows (`Names.full`).
-6. **QuitLock's source is read, never written.** `:core` is its `android/core`, in place. A rule about bundles, configs or delays comes from there: never copy one here.
+6. **QuitLock's source is read, never written.** `:core` is its `android/core` and `:protocol` its `android/circle`, in place. A rule about bundles, configs or delays, and a message's format, comes from there: never copy one here. A change to them is a change to QuitLock, made there, and released phones must keep working.
 7. **QuitLock's invariants hold** (its `docs/src/design/invariants.md`). There are no alerts, no remote cancel and no reports of what someone browses. If a task seems to need one weakened, stop and ask the owner.
-8. **`protocol/` is GPL-3.0-or-later, everything else AGPL-3.0-or-later.** QuitLock's app will include `protocol/`. Never move code into it from the rest unless the owner wrote it or its author agrees.
+8. **Everything here is AGPL-3.0-or-later; QuitLock, `:protocol` included, is GPL-3.0-or-later.** Never move code from here into QuitLock unless the owner wrote it or its author agrees.
 9. **Never commit keys, tokens, databases or `.env` files.** Test keys come from public labels (`SimKey`).
 
 ## Writing code

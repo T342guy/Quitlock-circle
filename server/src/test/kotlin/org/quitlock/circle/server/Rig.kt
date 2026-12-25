@@ -91,6 +91,6 @@ class Rig(db: Database = Database.inMemory(), address: String = "https://quittin
     /** The member accepts everything in the inbox, each approved with their PIN. */
     fun acceptAll(phone: SimPhone) = phone.link.state?.inbox.orEmpty().map { item: Item ->
         clock.skip(1)
-        phone.link.accept(item.id, PIN)
+        phone.link.accept(item, PIN)
     }
 }

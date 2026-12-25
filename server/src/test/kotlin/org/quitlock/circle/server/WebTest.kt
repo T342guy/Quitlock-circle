@@ -40,7 +40,7 @@ class WebTest {
     private fun signature(key: SimKey, payload: String) = org.quitlock.core.Bytes(key.sign(payload.bytes())).toHex()
 
     private fun sync(phone: SimPhone) = clock.skip(1).let { phone.link.sync() }
-    private fun acceptAll(phone: SimPhone) = phone.link.state?.inbox.orEmpty().map { clock.skip(1).run { phone.link.accept(it.id, PIN) } }
+    private fun acceptAll(phone: SimPhone) = phone.link.state?.inbox.orEmpty().map { clock.skip(1).run { phone.link.accept(it, PIN) } }
     private fun idOf(alias: String) = checkNotNull(group.phones.members().firstOrNull { it.alias == alias }).id
 
     /** [alias] joins, and Dana accepts on the Requests page. */

@@ -6,24 +6,19 @@ plugins {
 }
 
 val javaVersion = libs.versions.java.get()
-val sharedJavaVersion = libs.versions.android.java.get()
-
-/** Modules the Android app uses, or will use: built for its Java version. */
-val shared = setOf("core", "protocol")
 
 subprojects {
     plugins.withId("org.jetbrains.kotlin.jvm") {
-        val target = if (name in shared) sharedJavaVersion else javaVersion
         extensions.configure<KotlinJvmProjectExtension> {
             jvmToolchain(javaVersion.toInt())
             compilerOptions {
-                jvmTarget.set(JvmTarget.fromTarget(target))
+                jvmTarget.set(JvmTarget.fromTarget(javaVersion))
                 allWarningsAsErrors.set(true)
             }
         }
         extensions.configure<JavaPluginExtension> {
-            sourceCompatibility = JavaVersion.toVersion(target)
-            targetCompatibility = JavaVersion.toVersion(target)
+            sourceCompatibility = JavaVersion.toVersion(javaVersion)
+            targetCompatibility = JavaVersion.toVersion(javaVersion)
         }
         tasks.withType<Test>().configureEach {
             useJUnitPlatform()
@@ -33,10 +28,12 @@ subprojects {
     }
 }
 
-// :core lives in QuitLock's checkout. Nothing here may write there.
-project(":core") {
-    layout.buildDirectory.set(rootProject.layout.buildDirectory.dir("core"))
+// These live in QuitLock's checkout. Nothing here may write there.
+for (name in listOf("core", "protocol")) project(":$name") {
+    layout.buildDirectory.set(rootProject.layout.buildDirectory.dir(name))
+}
 
+project(":core") {
     plugins.withId("org.jetbrains.kotlin.jvm") {
         val vectors = projectDir.resolve("../../protocol/vectors").canonicalFile
         // Its own test task looks for the shared vectors beside its own root

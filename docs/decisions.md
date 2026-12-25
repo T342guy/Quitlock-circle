@@ -2,6 +2,12 @@
 
 Why things are the way they are, newest first. Dated, so that a reader knows what was true then.
 
+## 2026-12-24: the messages moved to QuitLock
+
+**`protocol/` is now QuitLock's `android/circle`.** The app joins a group with this code, and QuitLock must build on its own, from its own repository. A copy in each could drift apart. So it lives there and is read here in place, as `:core` is. The format is on [QuitLock's page](https://quitlock.org/protocol/group-server), and [Protocol](protocol.md) keeps what only the server does.
+
+The price: a change to the messages is made in QuitLock first, and this project needs a version that has it. The workflows name one in `QUITLOCK_REF`.
+
 ## 2026-12-24: the first version
 
 **A server for the group, not a service.** QuitLock relies on no server of its own or anyone else's. A group's own server fits what that rule is for: it is optional, the member joins it, and the phone keeps all authority. QuitLock's invariant "No third-party services" gets this as a named exception. One server is one group, so nobody hosts strangers.
@@ -24,7 +30,7 @@ Why things are the way they are, newest first. Dated, so that a reader knows wha
 
 **SQLite, and pages made on the server.** A group has tens of phones. One file is easy to back up and needs no second container. Pages are plain HTML, which work on any browser, and only signing needs a script. There are no packages from npm.
 
-**AGPL for the server, GPL for `protocol/`.** Chosen by the owner. Running a website is not distributing it, so under the GPL a host could change the server and never say so. The AGPL has them offer the source to the people who use it, who trust it with very private things. It shows nobody that a server was changed, so [trust in the host](hosting.md#before-you-start) still matters. QuitLock's app is GPL and will include `protocol/`, so that folder has the app's licence, and no AGPL terms come with it.
+**AGPL for the server, GPL for the messages.** Chosen by the owner. Running a website is not distributing it, so under the GPL a host could change the server and never say so. The AGPL has them offer the source to the people who use it, who trust it with very private things. It shows nobody that a server was changed, so [trust in the host](hosting.md#before-you-start) still matters. QuitLock's app is GPL and includes the messages between phone and server, so those have the app's licence, and no AGPL terms come with them.
 
 **Rejected: codes by email.** The server would need a mail account, and every member's address. The phone gives the code instead: it already proved who it is.
 
@@ -34,4 +40,4 @@ Why things are the way they are, newest first. Dated, so that a reader knows wha
 
 - Every version is in `gradle/libs.versions.toml`. Dependabot proposes updates weekly.
 - For a new Java, change `java` there, the first line of the `Dockerfile` (`./gradlew :server:container` fails until they match) and `java-version` in both workflows.
-- `:core` and `:protocol` are built for Java 17 (`android-java`), because the Android app uses them.
+- QuitLock has to move at the same time: `:core` and `:protocol` are its code, and both projects build them for the same Java.

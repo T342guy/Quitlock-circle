@@ -13,7 +13,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # The QuitLock release whose rules this is built with. Keep image.yml the same.
+  # The QuitLock version whose rules and messages this is built with. It needs
+  # android/circle, which came after v1.0.0-rc4: until this names a version that
+  # has it, the build stops and says so. Keep image.yml the same.
   QUITLOCK_REF: v1.0.0-rc4
 
 jobs:

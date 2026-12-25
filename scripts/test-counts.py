@@ -6,7 +6,8 @@ import sys
 
 failed = 0
 for module in ("core", "protocol", "simphone", "server"):
-    base = f"build/{module}" if module == "core" else f"{module}/build"
+    # The first two are QuitLock's, built here but read from its checkout.
+    base = f"build/{module}" if module in ("core", "protocol") else f"{module}/build"
     counts = [0, 0, 0]
     for path in glob.glob(f"{base}/test-results/*/*.xml"):
         with open(path, encoding="utf-8") as report:

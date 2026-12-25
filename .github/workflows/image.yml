@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  # Keep ci.yml the same.
+  # Keep ci.yml the same, which says what this needs.
   QUITLOCK_REF: v1.0.0-rc4
 
 jobs:

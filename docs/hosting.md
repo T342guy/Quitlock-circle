@@ -135,4 +135,4 @@ Tried so far: the image on x86-64 Linux with rootless Podman, through `compose.y
 - a certificate from Let's Encrypt;
 - Firefox and Safari. Both say they support what signing needs;
 - the publishing workflow;
-- a real Android phone. The app cannot join yet.
+- a real Android phone. The app has joined from an emulator, on the same computer and without HTTPS.

@@ -1,45 +1,24 @@
 # The phone app
 
-What QuitLock's Android app needs, to join a group. None of this exists yet. The simulated phone (`simphone/`) already does all of it at a command line, through the same `PhoneLink`.
+QuitLock's Android app can join a group in every version after 1.0.0-rc4. QuitLock's book explains it for the person holding the phone, in [A group's own server](https://quitlock.org/guide/group). This page is for people working on the server.
 
-## What is ready
+## Where the phone's side is
 
-`:protocol` has the messages, the link key, the inbox and its checks, with no Android or server code, and is built for Java 17. The app supplies:
-
-| Interface | From the app |
+| In QuitLock | What |
 |---|---|
-| `PhoneSide` | `BundleProcessor` for offers and approvals, `EventLog` for history, and `Links.kt`'s status as it is. `simphone/.../SimPhone.kt` shows how little that takes |
-| `LinkStore` | Storage for one `LinkState`. The link key's seed is in it, so it goes where the phone's other secrets are |
-| `Transport` | An HTTPS `POST`. Read at most 2 MiB of the answer, with timeouts, and follow no redirects |
+| `android/circle` | The messages, the link key, the inbox and its checks, with no Android or server code. Here it is `:protocol` |
+| `android/app`: `Circle.kt`, `CircleStore.kt`, `CircleTransport.kt` | What the app supplies to `PhoneLink`: what it says of itself, storage, and the one place that opens a connection |
+| `android/app`: `GroupActivity.kt`, `GroupViews.kt` | **Join a group** and **Your group** |
 
-`PhoneLink.accept` hashes a PIN and is slow on purpose: call it off the main thread.
+The simulated phone (`simphone/`) uses the same `PhoneLink`, so a test with it is a test of the phone's rules. It is not a test of the app: that has its own, in QuitLock's `GroupTest.kt`.
 
-## Screens
+## What a server can count on
 
-**Settings, Join a group**
-1. The address. `ServerAddress.parse` says whether it is one.
-2. An alias, and **exactly what the group will see:** the overview page, filled in with this phone's own details, and the history. Say that leaders can read it, and that whoever hosts the server can too.
-3. **Ask to join**, then the join code in large type: "Read this to your leader."
+- **When it hears from a phone:** when the app is opened, soon after something leaders act on changes, and about every 15 minutes otherwise. Android may stretch that to hours while a phone sleeps, so a long silence means nothing.
+- **How long a phone waits:** at most 2 MiB of answer, no redirects, and a time limit on the whole message. A slow or oversized answer counts as none.
+- **What people are asked to do:** open QuitLock. The phone shows no notification for something new in its inbox.
+- **The address:** `https`, reachable from anywhere. A release build takes no plain `http`, and a dev build only to its own computer. A certificate the phone does not trust already is refused.
 
-**Your group**
-- The group's name, the alias, when it last synced, and the last error in words.
-- **The inbox.** Each item says who it is from (name, title, role and fingerprint), what changes (`ConfigDiff`, as the waiting card shows it), whether it applies at once or waits, and their note. **Accept** asks for the phone PIN or password. **Decline** does not.
-- **Get a sign-in code**, **Send app log to my group**, **Sync now**.
-- **Leave**, with one confirmation and no PIN: "Your group stops seeing this phone, and its server deletes what it has. Your partners stay your partners."
+## What must not change under released phones
 
-**People** shows each partner's name, title and role beside the fingerprint, and "Danielle, formerly Dana" after a rename. A partner who is in no group shows as now.
-
-**Setup** offers to join before arming, and says why: on an armed phone, each leader after the first waits out the full delay.
-
-## Syncing
-
-- When the app opens, when something changes that leaders act on (a change waiting, a countdown), and with the periodic self-check otherwise. The server shows "last heard from" and nothing more.
-- A failed sync changes nothing on the phone. Protection never depends on the server.
-- Leaving, and QuitLock's own removal, tell the server if they can and go on if they cannot.
-
-## What it changes in QuitLock
-
-- **Networking code in the app,** for the first time in a release build. `scripts/check-invariants.sh` has to allow the one file that does it, in the same change, and nothing else.
-- The invariant "No third-party services" names a group's own server as an exception.
-- The privacy text, the threat model and "Connecting" describe it.
-- `Device` comes from `Tracemark.deviceInfo()`, without the device's own name, which often has a person's name in it.
+A phone in someone's hand may stay on its version for a long time. So a changed meaning gets a new `v`. A field that a phone does not know is ignored, and an item of a kind it does not know is left out without an answer, so the server must not wait for one ([Protocol](protocol.md)).

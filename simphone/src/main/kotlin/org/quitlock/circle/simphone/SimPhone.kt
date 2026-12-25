@@ -8,6 +8,8 @@ package org.quitlock.circle.simphone
 import dev.t342.tracemark.Tracemark
 import dev.t342.tracemark.dumpText
 import org.quitlock.circle.protocol.Device
+import org.quitlock.circle.protocol.Item
+import org.quitlock.circle.protocol.LinkEvent
 import org.quitlock.circle.protocol.LinkState
 import org.quitlock.circle.protocol.LinkStore
 import org.quitlock.circle.protocol.Overview
@@ -116,13 +118,19 @@ class SimPhone(
 
     private val side = object : PhoneSide {
         override val deviceId get() = enrolment.deviceId
+        override val partnerKeys get() = enrolment.partnerKeys
+        override val countingDown get() = engine.current() != null
         override fun overview() = Overview("1.0.0-sim", "dev", device, status(), enrolment.config)
         override fun history(from: Long) = log.page(from).lines
         override fun waiting() = enrolment.waiting?.envelope?.toByteArray()
-        override fun offer(bundle: ByteArray) = processor.process(bundle, via = BundleProcessor.Via.SESSION)
+        override fun offer(bundle: ByteArray) = processor.process(bundle, via = BundleProcessor.Via.GROUP)
         override fun checkOwner(secret: String): SecretCheck = processor.checkSecret(Role.OWNER, secret)
         override fun approveAsOwner(secret: String): Approval = processor.approveWaiting(Role.OWNER, Proof.Secret(secret))
         override fun appLog() = Tracemark.dumpText(reason = "sent to the group").lines()
+        override fun happened(event: LinkEvent, item: Item.Kind?) {
+            val fields = listOfNotNull("step" to event.wire, item?.let { "item" to it.wire })
+            log.record("group", fields.associate { (name, value) -> name to Json.Str(value) })
+        }
     }
 
     val link: PhoneLink = PhoneLink(side, transport, object : LinkStore {
@@ -130,7 +138,7 @@ class SimPhone(
         override fun save(state: LinkState?) {
             linkState = state
         }
-    }) { clock.wallMs() }
+    }, nowMs = { clock.wallMs() })
 
     val config: Config get() = checkNotNull(enrolment.config?.let(Config::parse))
     val partnerKeys: List<Bytes> get() = enrolment.partnerKeys

@@ -1,9 +1,8 @@
 # Every version in one place. Kept at the newest stable release (docs/decisions.md, "Newest versions").
 [versions]
-# The Java the server is built for and runs on. The container's image must match (Dockerfile).
+# The Java the server is built for and runs on. The container's image must match (Dockerfile),
+# and it must be at least the one QuitLock's own modules are built for.
 java = "27"
-# What the Android app is built for: shared code stays on it.
-android-java = "17"
 kotlin = "2.5.0"
 ktor = "3.6.3"
 kotlinx-html = "0.12.0"

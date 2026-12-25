@@ -69,7 +69,7 @@ private class Shell(private val phone: SimPhone, private val address: ServerAddr
         "join" -> reply(link.join(address, phone.name)) + "\nCode: ${link.state?.joinCode ?: "none"}"
         "sync" -> reply(link.sync())
         "inbox" -> inbox()
-        "accept" -> item(detail)?.let { accepted(link.accept(it.id, PIN)) } ?: "There is no such thing in the inbox."
+        "accept" -> item(detail)?.let { accepted(link.accept(it, PIN)) } ?: "There is no such thing in the inbox."
         "decline" -> item(detail)?.let { link.decline(it.id); "Declined." } ?: "There is no such thing in the inbox."
         "status" -> status()
         "arm" -> phone.arm().let { "Armed." }

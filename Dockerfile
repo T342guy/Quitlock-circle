@@ -19,7 +19,7 @@ COPY --chown=10001:10001 containers/empty/ /data/
 
 # The licences ask for their text to come along.
 COPY LICENSE /app/LICENSE
-COPY protocol/LICENSE /app/LICENSE-protocol
+COPY server/build/licenses/LICENSE-quitlock /app/LICENSE-quitlock
 LABEL org.opencontainers.image.title="QuitLock Circle" \
     org.opencontainers.image.licenses="AGPL-3.0-or-later AND GPL-3.0-or-later"
 

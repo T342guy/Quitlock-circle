@@ -9,24 +9,24 @@ A server a group runs for itself, so that its leaders can help with each other's
 **The phone stays in charge.** The server keeps reports and passes signed changes along. It cannot apply, loosen or cancel anything. A suggestion does nothing until the member accepts it on the phone, and then QuitLock's own rules and delays apply as always. Leaving takes one tap and nobody's approval.
 
 > [!NOTE]
-> The QuitLock app cannot join a group yet. Its screens are the next step ([The phone app](docs/phone-app.md)). Until then, this works with the simulated phone below, which runs QuitLock's real rules.
+> The QuitLock app can join a group in every version after 1.0.0-rc4 ([A group's own server](https://quitlock.org/guide/group)). It has been tried on emulators, not yet on a real phone ([Not checked yet](docs/hosting.md#not-checked-yet)).
 
 ## Documentation
 
 | Page | For |
 |---|---|
 | [Hosting](docs/hosting.md) | Running it with Docker or Podman, settings, backups, updates |
-| [Protocol](docs/protocol.md) | What phones and the server say to each other |
-| [The phone app](docs/phone-app.md) | The screens QuitLock needs |
+| [Protocol](docs/protocol.md) | What the server does with a phone's messages, and leaders' keys |
+| [The phone app](docs/phone-app.md) | Where the phone's side is, and what a server can count on |
 | [Debugging](docs/debugging.md) | Logs, and what they never hold |
 | [Decisions](docs/decisions.md) | Why it is the way it is |
 
 ## Building
 
-You need QuitLock's source beside this folder, since both use the same rules. It is read in place and never changed.
+You need QuitLock's source beside this folder, since both use the same rules and messages. It is read in place and never changed. It has to be newer than 1.0.0-rc4, the last version without `android/circle`.
 
 ```sh
-git clone --branch v1.0.0-rc4 https://github.com/T342guy/Quitlock ../Quitlock
+git clone https://github.com/T342guy/Quitlock ../Quitlock
 ./gradlew check          # every test, QuitLock's own included; needs Node.js 22 or newer
 ```
 
@@ -53,12 +53,12 @@ Type `help` there. A first round: `join`, accept Sam in the browser, then `sync`
 | Path | What |
 |---|---|
 | `server/` | The web pages, the phones' endpoint and storage (Ktor, SQLite). Browser scripts are in `server/src/main/resources/web/` |
-| `protocol/` | Messages between phone and server, and the phone's side of them. No server code, for the Android app to use |
 | `simphone/` | The simulated phone: a test helper and a command-line program |
 | `../Quitlock/android/core` | QuitLock's own rules, as `:core` |
+| `../Quitlock/android/circle` | Messages between phone and server, and the phone's side of them, as `:protocol` |
 
 ## Licence
 
-[AGPL-3.0-or-later](LICENSE), except `protocol/`, which is [GPL-3.0-or-later](protocol/LICENSE), like QuitLock, whose app will use it.
+[AGPL-3.0-or-later](LICENSE). What it uses from QuitLock is GPL-3.0-or-later, and the container has both texts.
 
-You may run it, change it and share it. If you change the server and let others use it, offer them your source: put its address in `CIRCLE_SOURCE`, and every page links to it. An unchanged server already links to this project. Why these two: [Decisions](docs/decisions.md).
+You may run it, change it and share it. If you change the server and let others use it, offer them your source: put its address in `CIRCLE_SOURCE`, and every page links to it. An unchanged server already links to this project. Why: [Decisions](docs/decisions.md).
