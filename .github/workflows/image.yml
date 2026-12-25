@@ -37,6 +37,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "27"
+          # Otherwise a Java that is not signed by its maker is only a warning.
+          verify-signature: true
       - uses: actions/setup-node@v7
         with:
           node-version: "24"
