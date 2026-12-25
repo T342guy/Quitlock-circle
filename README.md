@@ -9,7 +9,7 @@ A server a group runs for itself, so that its leaders can help with each other's
 **The phone stays in charge.** The server keeps reports and passes signed changes along. It cannot apply, loosen or cancel anything. A suggestion does nothing until the member accepts it on the phone, and then QuitLock's own rules and delays apply as always. Leaving takes one tap and nobody's approval.
 
 > [!NOTE]
-> The QuitLock app can join a group in every version after 1.0.0-rc4 ([A group's own server](https://quitlock.org/guide/group)). It has been tried on emulators, not yet on a real phone ([Not checked yet](docs/hosting.md#not-checked-yet)).
+> The QuitLock app can join a group from the version after 1.0.0-rc4, which is not released yet ([A group's own server](https://quitlock.org/guide/group)). It has been tried on emulators, not yet on a real phone ([Not checked yet](docs/hosting.md#not-checked-yet)).
 
 ## Documentation
 
@@ -27,6 +27,7 @@ You need QuitLock's source beside this folder, since both use the same rules and
 
 ```sh
 git clone https://github.com/T342guy/Quitlock ../Quitlock
+git -C ../Quitlock checkout 27c7c92     # until a release has android/circle
 ./gradlew check          # every test, QuitLock's own included; needs Node.js 22 or newer
 ```
 
