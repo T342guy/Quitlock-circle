@@ -124,8 +124,8 @@ class SimPhone(
         override fun history(from: Long) = log.page(from).lines
         override fun waiting() = enrolment.waiting?.envelope?.toByteArray()
         override fun offer(bundle: ByteArray) = processor.process(bundle, via = BundleProcessor.Via.GROUP)
-        override fun checkOwner(secret: String): SecretCheck = processor.checkSecret(Role.OWNER, secret)
-        override fun approveAsOwner(secret: String): Approval = processor.approveWaiting(Role.OWNER, Proof.Secret(secret))
+        override fun checkOwner(proof: Proof): SecretCheck = processor.checkOwner(proof)
+        override fun approveAsOwner(proof: Proof): Approval = processor.approveWaiting(Role.OWNER, proof)
         override fun appLog() = Tracemark.dumpText(reason = "sent to the group").lines()
         override fun happened(event: LinkEvent, item: Item.Kind?) {
             val fields = listOfNotNull("step" to event.wire, item?.let { "item" to it.wire })
