@@ -20,6 +20,7 @@ A server a group runs for itself, so that its leaders can help with each other's
 | [The phone app](docs/phone-app.md) | Where the phone's side is, and what a server can count on |
 | [Debugging](docs/debugging.md) | Logs, and what they never hold |
 | [Decisions](docs/decisions.md) | Why it is the way it is |
+| [To do](docs/todo.md) | What is known to be missing |
 
 ## Building
 
