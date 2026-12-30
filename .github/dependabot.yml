@@ -1,7 +1,7 @@
 # Weekly proposals to stay on the newest versions (docs/decisions.md, "Newest versions").
 version: 2
 updates:
-  - package-ecosystem: gradle
+  - package-ecosystem: cargo
     directory: /
     schedule: { interval: weekly }
     groups:

@@ -1,0 +1,100 @@
+# Publishes the container image when a version tag such as v0.1.0 is pushed
+# (docs/development.md, "Releasing"). crates.io is done by hand.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  version:
+    name: The tag is the version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: grep -qxF "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+
+  ci:
+    needs: version
+    uses: ./.github/workflows/ci.yml
+
+  # Each on a computer of its own kind: under emulation, Rust takes an hour.
+  build:
+    name: Build (${{ matrix.arch }})
+    needs: ci
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-latest }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    steps:
+      - uses: actions/checkout@v7
+      # Without a name yet: only the job below gives it one, once both are there.
+      - name: Build and push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="$REGISTRY/${GITHUB_REPOSITORY,,}"
+          echo "$TOKEN" | docker login "$REGISTRY" -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use
+          docker buildx build --platform "linux/${{ matrix.arch }}" \
+            --label "org.opencontainers.image.version=${GITHUB_REF_NAME#v}" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --output "type=image,name=$image,push-by-digest=true,name-canonical=true,push=true" \
+            --metadata-file "$RUNNER_TEMP/built.json" .
+          mkdir -p "$RUNNER_TEMP/digests"
+          jq -r '."containerimage.digest"' "$RUNNER_TEMP/built.json" > "$RUNNER_TEMP/digests/${{ matrix.arch }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: digest-${{ matrix.arch }}
+          path: ${{ runner.temp }}/digests/${{ matrix.arch }}
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    name: Publish the image
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      # For the signed record of where the image was built.
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digest-*
+          merge-multiple: true
+      - name: One name for both
+        id: publish
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="$REGISTRY/${GITHUB_REPOSITORY,,}"
+          version="${GITHUB_REF_NAME#v}"
+          echo "$TOKEN" | docker login "$REGISTRY" -u "$GITHUB_ACTOR" --password-stdin
+          tags=(--tag "$image:$version")
+          # A version still being tried, such as 0.2.0-rc1, is not the newest.
+          [[ "$version" == *-* ]] || tags+=(--tag "$image:latest")
+          docker buildx imagetools create "${tags[@]}" \
+            "$image@$(cat "$RUNNER_TEMP/digests/amd64")" "$image@$(cat "$RUNNER_TEMP/digests/arm64")"
+          digest=$(docker buildx imagetools inspect "$image:$version" --format '{{json .Manifest}}' | jq -r .digest)
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "digest=${digest:?}" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-name: ${{ steps.publish.outputs.image }}
+          subject-digest: ${{ steps.publish.outputs.digest }}
+          push-to-registry: true
