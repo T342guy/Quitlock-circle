@@ -1,0 +1,766 @@
+/* What pages are made of: islands, facts, lists, buttons and forms. Loaded after
+   base.css, which has the colours. */
+
+/* What the page is made of. */
+
+.island {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: var(--inside);
+    border-radius: 18px;
+    background: var(--island);
+}
+
+/* Two columns where there is room. Islands keep their own height, and read
+   down one column and then the next. */
+.islands {
+    columns: 24rem 2;
+    column-gap: var(--gap);
+}
+
+.islands > .island {
+    break-inside: avoid;
+}
+
+.islands > * + * {
+    margin-top: var(--gap);
+}
+
+.stack,
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+}
+
+.stack {
+    gap: var(--gap);
+}
+
+form.stack {
+    display: block;
+}
+
+header.title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem;
+}
+
+header.title p {
+    max-width: 44rem;
+    color: var(--ink-soft);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+/* A band of a few words in orange, for what waits. */
+.banded {
+    padding-top: 0;
+    overflow: hidden;
+}
+
+.band {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 calc(-1 * var(--inside));
+    padding: 0.5rem var(--inside);
+    background: var(--waiting);
+    color: var(--on-waiting);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.band .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.icon {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The state, large. */
+
+.state {
+    flex-direction: row;
+    gap: 1.25rem;
+    padding: 1.5rem;
+}
+
+.state > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.state .actions {
+    margin-top: 0.5rem;
+}
+
+.big {
+    font-size: clamp(1.75rem, 1.2rem + 2.8vw, 2.875rem);
+}
+
+.big.held {
+    color: var(--held-text);
+}
+
+.big.loosening {
+    color: var(--loosening-text);
+}
+
+.square {
+    display: grid;
+    place-content: center;
+    flex: none;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 18px;
+    background: var(--raised);
+    color: var(--ink-soft);
+}
+
+.square .icon {
+    width: 1.875rem;
+    height: 1.875rem;
+}
+
+.square.held {
+    background: var(--held);
+    color: var(--on-held);
+}
+
+.square.loosening {
+    background: var(--loosening-soft);
+    color: var(--on-loosening-soft);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.tags:empty {
+    display: none;
+}
+
+.tag {
+    flex: none;
+    max-width: 100%;
+    padding: 0.125rem 0.5rem;
+    border-radius: 8px;
+    background: var(--raised);
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.tag.held,
+.notice.held {
+    background: var(--held-soft);
+    color: var(--on-held-soft);
+}
+
+.tag.waiting,
+.notice.waiting {
+    background: var(--waiting-soft);
+    color: var(--on-waiting-soft);
+}
+
+.tag.loosening,
+.notice.loosening {
+    background: var(--loosening-soft);
+    color: var(--on-loosening-soft);
+}
+
+.notice {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: 14px;
+    background: var(--island);
+    color: var(--ink-soft);
+}
+
+.island .notice.idle {
+    background: var(--raised);
+}
+
+.notice a {
+    color: inherit;
+    font-weight: 600;
+}
+
+/* The countdown's ring. */
+
+.ring {
+    position: relative;
+    width: min(236px, 100%);
+    aspect-ratio: 1;
+    margin: 0.5rem auto;
+}
+
+.ring svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ring path {
+    fill: none;
+    stroke-width: 20;
+    stroke-linecap: round;
+}
+
+.ring .track {
+    stroke: var(--track);
+}
+
+.ring .passed {
+    stroke: var(--waiting);
+}
+
+.ring .inside {
+    position: absolute;
+    inset: 13%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.125rem;
+    text-align: center;
+}
+
+.ring .word {
+    color: var(--waiting-text);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.ring .clock {
+    font-size: 1.875rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.ring .what {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+}
+
+/* Lists. */
+
+ul.rows,
+ul.phones,
+ul.history,
+ul.changes,
+ul.approvals {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+}
+
+ol,
+ul {
+    padding-left: 1.25rem;
+}
+
+li > .hint {
+    margin-top: 0.25rem;
+}
+
+ul.rows > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+}
+
+ul.rows > li > div {
+    display: flex;
+    flex: 1 1 12rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+ul.rows > li + li {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--hairline);
+}
+
+ul.phones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+    gap: var(--gap);
+}
+
+ul.phones > li {
+    position: relative;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+ul.phones > li > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+ul.phones a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* The whole island opens the phone. */
+ul.phones a::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    content: "";
+}
+
+ul.phones a:focus-visible {
+    outline: none;
+}
+
+ul.phones a:focus-visible::after {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+ul.phones > li:hover {
+    background: color-mix(in srgb, var(--island), var(--raised) 45%);
+}
+
+ul.history > li {
+    display: grid;
+    grid-template-columns: 0.5rem 10.75rem minmax(0, 1fr);
+    gap: 0 0.75rem;
+}
+
+ul.history > li::before {
+    align-self: start;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.5rem;
+    border-radius: 3px;
+    background: var(--edge);
+    content: "";
+}
+
+ul.history > li.held::before {
+    background: var(--held);
+}
+
+ul.history > li.waiting::before {
+    background: var(--waiting);
+}
+
+ul.history > li.loosening::before {
+    background: var(--loosening);
+}
+
+ul.history time {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    line-height: 1.75;
+}
+
+ul.changes > li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+}
+
+ul.changes > li > span:last-child {
+    min-width: 0;
+}
+
+ul.approvals > li {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.mark {
+    display: grid;
+    place-content: center;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 2px solid var(--edge);
+    border-radius: 50%;
+}
+
+.mark.approved {
+    border-color: var(--held);
+    background: var(--held);
+    color: var(--on-held);
+}
+
+.mark .icon {
+    width: 1rem;
+    height: 1rem;
+    stroke-width: 3;
+}
+
+.count-line {
+    font-size: 1rem;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr);
+    gap: 0.625rem 1rem;
+}
+
+.facts dt {
+    color: var(--ink-muted);
+    font-size: 0.8125rem;
+    line-height: 1.9;
+}
+
+.person {
+    display: flex;
+    flex-direction: column;
+}
+
+.well {
+    display: block;
+    max-height: 24rem;
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    background: var(--well);
+    font-size: 0.8125rem;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    user-select: all;
+}
+
+.join-code {
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    background: var(--well);
+    font: 800 1.5rem/1.3 var(--mono);
+    text-align: center;
+}
+
+details {
+    display: flow-root;
+}
+
+summary {
+    color: var(--held-text);
+    cursor: pointer;
+}
+
+details[open] > summary {
+    margin-bottom: 0.75rem;
+}
+
+details > * + * {
+    margin-top: 0.75rem;
+}
+
+ol.words {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+    counter-reset: word;
+}
+
+ol.words li {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 14px;
+    background: var(--well);
+    font: 500 1rem/1.5 var(--mono);
+    counter-increment: word;
+}
+
+ol.words li::before {
+    min-width: 1.5rem;
+    color: var(--ink-muted);
+    content: counter(word);
+}
+
+/* Forms. */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.field label {
+    font-size: 0.875rem;
+}
+
+input:not([type="checkbox"]),
+textarea,
+select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    background: var(--well);
+    color: inherit;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+#phrase,
+.islands textarea {
+    font: 500 0.875rem/1.6 var(--mono);
+}
+
+.tick {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.25rem;
+    font-weight: 400;
+}
+
+.tick input {
+    display: grid;
+    place-content: center;
+    flex: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    margin: 0;
+    border: 1px solid var(--edge);
+    border-radius: 9px;
+    background: var(--well);
+    appearance: none;
+}
+
+.tick input:checked {
+    border-color: var(--held);
+    background: var(--held);
+}
+
+.tick input:checked::before {
+    width: 0.875rem;
+    height: 0.875rem;
+    background: var(--on-held);
+    clip-path: polygon(14% 44%, 0 60%, 38% 98%, 100% 24%, 85% 10%, 37% 67%);
+    content: "";
+}
+
+.problem {
+    padding: 0.75rem 1rem;
+    border-radius: 14px;
+    background: var(--loosening-soft);
+    color: var(--on-loosening-soft);
+}
+
+.problem a {
+    color: inherit;
+}
+
+button,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    min-height: 2.625rem;
+    padding: 0.5rem 1.125rem;
+    border: 0;
+    border-radius: 12px;
+    background: var(--raised);
+    color: var(--ink);
+    font: 600 0.9375rem/1.3 var(--text);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    background: var(--raised-hover);
+}
+
+button.held,
+.button.held {
+    background: var(--held);
+    color: var(--on-held);
+}
+
+button.held:hover,
+.button.held:hover {
+    background: var(--held-hover);
+}
+
+button.plain,
+.button.plain {
+    background: none;
+    color: var(--loosening-text);
+}
+
+button.plain:hover,
+.button.plain:hover {
+    background: var(--loosening-soft);
+    color: var(--on-loosening-soft);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* At phone width: one column, larger buttons, and facts under their names. */
+@media (max-width: 36rem) {
+    :root {
+        --inside: 1rem;
+    }
+
+    button,
+    .button {
+        min-height: 3.25rem;
+        border-radius: 16px;
+        font-size: 1rem;
+    }
+
+    .actions > *,
+    .island > form > button,
+    .actions + button {
+        flex: 1 1 100%;
+        align-self: stretch;
+    }
+
+    .top {
+        padding: 0 0.375rem;
+    }
+
+    .me > span {
+        display: none;
+    }
+
+    .me button {
+        min-height: 2.75rem;
+        padding: 0.375rem 0.875rem;
+        font-size: 0.875rem;
+    }
+
+    .state {
+        flex-direction: column;
+        gap: 0.875rem;
+        padding: var(--inside);
+    }
+
+    .facts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .facts dd + dt {
+        margin-top: 0.625rem;
+    }
+
+    ul.history > li {
+        grid-template-columns: 0.5rem minmax(0, 1fr);
+    }
+
+    ul.history > li > div {
+        grid-column: 2;
+    }
+}
+
+/* Motion, for people who have not asked for less of it. */
+@media (prefers-reduced-motion: no-preference) {
+    .island,
+    header.title {
+        animation: rise 360ms var(--ease) backwards;
+    }
+
+    .island:nth-child(2) {
+        animation-delay: 55ms;
+    }
+
+    .island:nth-child(3) {
+        animation-delay: 110ms;
+    }
+
+    .island:nth-child(n + 4) {
+        animation-delay: 165ms;
+    }
+
+    .ring .passed {
+        animation: draw 900ms var(--ease) backwards;
+    }
+
+    button,
+    .button {
+        transition: scale 120ms var(--ease);
+    }
+
+    button:active,
+    .button:active {
+        scale: 0.97;
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            translate: 0 14px;
+        }
+    }
+
+    @keyframes draw {
+        from {
+            stroke-dasharray: 0 1;
+        }
+    }
+}
+
+/* Where the reader's own colours replace these, what was drawn with a colour
+   gets a line. */
+@media (forced-colors: active) {
+    .island,
+    .notice,
+    .tag,
+    .square,
+    button,
+    .button {
+        border: 1px solid;
+    }
+
+    .tick input {
+        appearance: auto;
+    }
+
+    .rail a[aria-current] {
+        outline: 2px solid Highlight;
+    }
+}

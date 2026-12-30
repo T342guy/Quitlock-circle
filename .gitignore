@@ -1,8 +1,5 @@
-# Gradle and Kotlin
-.gradle/
-.kotlin/
-build/
-local.properties
+# Rust
+/target/
 
 # IDE
 .idea/

@@ -1,0 +1,421 @@
+/* The look of every page: QuitLock's islands (its docs/src/dev/look.md), under
+   the same colour names. A page is a few islands on a darker ground, with no
+   outlines and no shadows. The browser's own setting chooses light or dark. */
+
+/* Fonts, served by this server. A page loads nothing from anywhere else. */
+
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-600.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+    unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-400-ext.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+1D00-1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    src: url("fonts/inter-600-ext.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+    unicode-range: U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+1D00-1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/mono-500.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/mono-800.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+    unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/mono-500-ext.woff2") format("woff2");
+    font-weight: 500;
+    font-display: swap;
+    unicode-range: U+100-130, U+134-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1E6-1E7, U+1EA-1EB, U+1F4-1F5, U+1FC-1FF, U+218-21B, U+232-233, U+237, U+259, U+2B9-2BA, U+2C7, U+2C9, U+2DD, U+2F3, U+2F7, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB, U+20AE, U+20BD, U+20BF, U+2113;
+}
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/mono-800-ext.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+    unicode-range: U+100-130, U+134-151, U+154-17F, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+1E6-1E7, U+1EA-1EB, U+1F4-1F5, U+1FC-1FF, U+218-21B, U+232-233, U+237, U+259, U+2B9-2BA, U+2C7, U+2C9, U+2DD, U+2F3, U+2F7, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20AB, U+20AE, U+20BD, U+20BF, U+2113;
+}
+
+/* Colours. Violet holds, orange waits, rose lowers protection. */
+
+:root {
+    color-scheme: light dark;
+    --held: #5a45f2;
+    --held-hover: #4a35db;
+    --on-held: #ffffff;
+    --held-soft: #e6e1ff;
+    --on-held-soft: #35219f;
+    --held-text: #4a35db;
+    --waiting: #f08a24;
+    --on-waiting: #1f1000;
+    --waiting-soft: #ffebd2;
+    --on-waiting-soft: #5e2f00;
+    --waiting-text: #8f4600;
+    --loosening: #c4204a;
+    --loosening-soft: #ffe2e8;
+    --on-loosening-soft: #7e0e2c;
+    --loosening-text: #b31a42;
+    --ground: #e6e3f0;
+    --island: #ffffff;
+    --well: #f3f1f9;
+    --raised: #e9e6f4;
+    --raised-hover: #ddd9ea;
+    --edge: #7c7790;
+    --hairline: #ddd9ea;
+    --track: #f3dfc6;
+    --ink: #17151f;
+    --ink-soft: #443f54;
+    --ink-muted: #5d586d;
+    --focus: #5a45f2;
+
+    --text: "Inter", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --gap: 0.5rem;
+    --inside: 1.25rem;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --held: #6a56ff;
+        --held-hover: #5a45f2;
+        --held-soft: #2a2549;
+        --on-held-soft: #d5ceff;
+        --held-text: #b3a7ff;
+        --waiting: #ffb05c;
+        --on-waiting: #2a1600;
+        --waiting-soft: #3a2817;
+        --on-waiting-soft: #ffd9ae;
+        --waiting-text: #ffb05c;
+        --loosening: #ff6b86;
+        --loosening-soft: #471b2b;
+        --on-loosening-soft: #ffc2cd;
+        --loosening-text: #ff8da2;
+        --ground: #0e0d12;
+        --island: #1c1a23;
+        --well: #121117;
+        --raised: #322f3d;
+        --raised-hover: #3d394a;
+        --edge: #77738a;
+        --hairline: #302d3a;
+        --track: #3b2c22;
+        --ink: #f0eef5;
+        --ink-soft: #c6c2d0;
+        --ink-muted: #a9a5b4;
+        --focus: #ffb05c;
+    }
+}
+
+/* Type. */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 1rem/1.55 var(--text);
+    overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+    margin: 0;
+}
+
+h1,
+h2,
+.brand,
+.big,
+.clock,
+.count-line {
+    font-family: var(--mono);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+}
+
+h2 {
+    font-size: 1.125rem;
+}
+
+h3 {
+    font: 600 0.8125rem/1.4 var(--text);
+    color: var(--ink-muted);
+}
+
+strong,
+summary,
+dt,
+label,
+button,
+.button {
+    font-weight: 600;
+}
+
+a {
+    color: var(--held-text);
+    text-underline-offset: 0.15em;
+}
+
+code {
+    font: 500 0.875em/1.5 var(--mono);
+}
+
+.muted,
+.hint {
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+}
+
+.fingerprint {
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+}
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* For screen readers only. */
+.unseen,
+.skip:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip:focus {
+    position: fixed;
+    z-index: 2;
+    top: var(--gap);
+    left: var(--gap);
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    background: var(--island);
+}
+
+/* The frame: the header, the rail, the page and the footer. */
+
+body {
+    display: grid;
+    grid-template: "top" auto "main" 1fr "end" auto / minmax(0, 1fr);
+    gap: var(--gap);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0 var(--gap);
+}
+
+.top {
+    grid-area: top;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.75rem;
+    padding: 0 0.75rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    color: inherit;
+    font-size: 1.125rem;
+    text-decoration: none;
+}
+
+.brand img {
+    flex: none;
+}
+
+.brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.me {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+}
+
+.me > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* On the ground, where the raised grey would hardly show. */
+.me button {
+    min-height: 2.375rem;
+    background: var(--island);
+    white-space: nowrap;
+}
+
+main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    width: 100%;
+    max-width: 76rem;
+    margin: 0 auto;
+}
+
+main.small {
+    max-width: 34rem;
+}
+
+footer {
+    grid-area: end;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding: 0.5rem 0.75rem 1rem;
+    color: var(--ink-muted);
+    font: 500 0.75rem/1.5 var(--mono);
+}
+
+footer a {
+    color: inherit;
+}
+
+.rail {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.rail a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 3.875rem;
+    border-radius: 15px;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.rail a:hover {
+    background: var(--raised);
+}
+
+.rail a[aria-current] {
+    background: var(--held);
+    color: var(--on-held);
+}
+
+.rail .count {
+    position: absolute;
+    top: 0.3rem;
+    left: calc(50% + 0.4rem);
+    min-width: 1.25rem;
+    padding: 0 0.3rem;
+    border-radius: 0.625rem;
+    background: var(--waiting);
+    color: var(--on-waiting);
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    text-align: center;
+}
+
+@media (min-width: 60rem) {
+    body.railed {
+        grid-template: "top top" auto "rail main" 1fr "end end" auto / 6.25rem minmax(0, 1fr);
+    }
+
+    .rail {
+        grid-area: rail;
+        position: sticky;
+        top: var(--gap);
+        flex-direction: column;
+        align-self: start;
+        padding: 0 var(--gap);
+    }
+}
+
+/* Below that, tabs along the bottom, near the thumb. */
+@media (max-width: 59.99rem) {
+    .rail {
+        position: fixed;
+        z-index: 1;
+        inset: auto 0 0;
+        padding: 0.375rem 0.375rem calc(0.375rem + env(safe-area-inset-bottom));
+        background: var(--island);
+    }
+
+    .rail a {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 3.25rem;
+        font-size: 0.75rem;
+    }
+
+    body.railed footer {
+        padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+}

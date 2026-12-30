@@ -1,0 +1,61 @@
+[package]
+name = "quitlock-circle"
+description = "A self-hosted server for a group that uses QuitLock: members' phones report to it, and leaders approve changes from far away"
+version = "0.1.0"
+edition = "2024"
+# The oldest Rust that builds it, for `cargo install` on a server.
+rust-version = "1.95"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/T342guy/Quitlock-circle"
+readme = "README.md"
+keywords = ["quitlock", "accountability", "self-hosted", "server"]
+categories = ["web-programming::http-server"]
+include = ["/src", "/assets", "/README.md", "/LICENSE", "/systemd"]
+
+[dependencies]
+# QuitLock's own rules, read and never copied (docs/decisions.md).
+quitlock-core = { version = "1.0.0-rc6", default-features = false, features = ["circle"] }
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
+# What axum itself runs on. Its own loop has no time limit for a caller who
+# says nothing (src/web/serve.rs).
+hyper = { version = "1.13.1", features = ["http1", "server"] }
+hyper-util = { version = "0.1.23", features = ["server-graceful", "service", "tokio"] }
+tower-service = "0.3.3"
+tokio = { version = "1.55.1", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
+maud = "0.28.0"
+form_urlencoded = "1.2.3"
+# SQLite itself is compiled in, so that a server needs no library beside it.
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+ed25519-dalek = "3.0.0"
+sha2 = "0.11.1"
+hex = "0.4.3"
+# A lock its own thread may take again: a store function called inside a
+# transaction joins it. The standard library has none yet.
+parking_lot = "0.13.0"
+base64 = "0.23.1"
+getrandom = "0.4.4"
+unicode-normalization = "0.1.26"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["registry", "std"] }
+serde_json = "1.0.154"
+# Only for streaming logs, when that is turned on. rustls with ring, as in
+# QuitLock's desktop programs: no system TLS library, and no CMake.
+ureq = { version = "3.6.1", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
+
+[target.'cfg(unix)'.dependencies]
+# How much space is left on the disk.
+rustix = { version = "1.1.7", features = ["fs"] }
+
+[dev-dependencies]
+rustix = { version = "1.1.7", features = ["process"] }
+tempfile = "3.27.0"
+
+# Only until quitlock-core is on crates.io: docs/todo.md, "Before the first release".
+[patch.crates-io]
+quitlock-core = { path = "../Quitlock/desktop/core" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = "debuginfo"
