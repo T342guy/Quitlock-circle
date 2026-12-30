@@ -170,7 +170,7 @@ Tried so far, all on x86-64 Linux: the image with rootless Podman, read-only, th
 
 - a real Android phone. The app has joined the Kotlin version from an emulator, on the same computer and without HTTPS;
 - Docker itself;
-- the image on a real ARM computer;
+- the image on a real ARM computer. It has started and answered under emulation;
 - the systemd files, beyond Podman and systemd reading them without complaint, and whether callers' addresses arrive with the Podman ones;
 - a certificate from Let's Encrypt;
 - Firefox and Safari. Both say they support what signing needs;

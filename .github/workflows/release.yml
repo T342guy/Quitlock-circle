@@ -24,7 +24,7 @@ jobs:
     needs: version
     uses: ./.github/workflows/ci.yml
 
-  # Each on a computer of its own kind: under emulation, Rust takes an hour.
+  # Each on a computer of its own kind: emulating one takes many times longer.
   build:
     name: Build (${{ matrix.arch }})
     needs: ci
