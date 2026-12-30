@@ -4,26 +4,25 @@ name: quitlock-circle
 
 services:
   circle:
-    image: ${CIRCLE_IMAGE:-localhost/quitlock-circle:latest}
-    build: .
+    image: ${CIRCLE_IMAGE:-ghcr.io/t342guy/quitlock-circle:latest}
     restart: unless-stopped
     environment:
       CIRCLE_ADDRESS: https://${CIRCLE_DOMAIN:?Set CIRCLE_DOMAIN in .env to the address people will use}
       # Only Caddy can reach the server, so what Caddy says of a caller can be believed.
       CIRCLE_BEHIND_PROXY: "yes"
-      TRACEMARK_LOG: ${TRACEMARK_LOG:-info}
+      CIRCLE_LOG: ${CIRCLE_LOG:-info}
       CIRCLE_SOURCE: ${CIRCLE_SOURCE:-}
     volumes:
       - data:/data
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    mem_limit: 512m
+    mem_limit: 256m
     healthcheck:
-      test: ["CMD", "/app/bin/health"]
+      test: ["CMD", "/bin/quitlock-circle", "health"]
       interval: 30s
       timeout: 10s
-      start_period: 30s
+      start_period: 10s
 
   caddy:
     image: docker.io/library/caddy:2.11

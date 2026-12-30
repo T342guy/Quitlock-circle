@@ -1,8 +1,7 @@
-# Only what the image needs: the built server, and never a data folder.
+# Only what the image is built from, and never a data folder.
 *
-!server/build/install/circle
-!server/build/native
-!containers/health
-!containers/empty
+!Cargo.toml
+!Cargo.lock
 !LICENSE
-!server/build/licenses
+!assets
+!src

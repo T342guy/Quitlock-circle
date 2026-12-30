@@ -1,0 +1,49 @@
+# QuitLock Circle on a server without containers: docs/hosting.md, "Without a container".
+# Its settings are in /etc/quitlock-circle.env.
+[Unit]
+Description=QuitLock Circle
+Documentation=https://github.com/T342guy/Quitlock-circle/blob/main/docs/hosting.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/quitlock-circle
+EnvironmentFile=/etc/quitlock-circle.env
+User=quitlock-circle
+# /var/lib/quitlock-circle, for this user only.
+StateDirectory=quitlock-circle
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/quitlock-circle
+Restart=always
+RestartSec=2
+
+# It needs its own folder and a port, and nothing else.
+UMask=0077
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+PrivateDevices=yes
+PrivateTmp=yes
+PrivateUsers=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target
