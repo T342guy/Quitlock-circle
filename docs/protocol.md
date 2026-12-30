@@ -1,12 +1,12 @@
 # Protocol
 
-What a phone and a group's server say to each other is defined in QuitLock's book, in [Group server](https://quitlock.org/protocol/group-server): the signed messages, the replies, names and roles, and the rules the phone keeps. The code is QuitLock's `android/circle`, here `:protocol`, which the phone and this server both use.
+What a phone and a group's server say to each other is defined in QuitLock's book, in [Group server](https://quitlock.org/protocol/group-server): the signed messages, the replies, names and roles, and the rules the phone keeps. QuitLock has the code for both sides: the phone's in Kotlin (`android/circle`), and the server's in Rust (`desktop/core/src/circle`), which this server uses. Shared test vectors hold the two to the same bytes.
 
 This page has what only the server does.
 
 ## A phone's message
 
-`PhoneDesk` answers it, in this order:
+`src/phone_desk.rs` answers it, in this order:
 
 1. **It reads the message.** Anything that is not one, or whose signature is wrong, gets `400` and changes nothing.
 2. **It checks where and when it was meant for:** this server (`wrong_server`), and a `seq` above the last one from this phone (`stale`). A request to join has no last one, so its `seq` must be within a day of the server's clock.

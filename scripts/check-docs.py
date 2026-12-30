@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {"build", ".gradle", ".git", "node_modules"}
+SKIP = {"target", ".git", "node_modules"}
 problems = []
 
 
@@ -37,7 +37,7 @@ for page in files(".md"):
 
 # As in: docs/protocol.md, "Signed messages". A page of QuitLock's is written with docs/src/ and is not ours to check.
 CITED = re.compile(r'(?<![\w/])(docs/[\w-]+\.md|README\.md)(?:[`]?, \\?"([^"\\]+)\\?")?')
-for source in files(".kt", ".kts", ".js", ".md", ".toml", ".yml", ".yaml", ".css", "Dockerfile"):
+for source in files(".rs", ".js", ".md", ".toml", ".yml", ".yaml", ".css", ".service", ".example", ".container", ".pod", "Dockerfile"):
     for name, heading in CITED.findall(source.read_text()):
         page = ROOT / name
         if not page.exists():

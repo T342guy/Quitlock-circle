@@ -2,12 +2,13 @@
 
 What is known to be missing, and why it matters. What nobody has tried yet is in [Hosting](hosting.md#not-checked-yet).
 
-## Move to QuitLock 1.0.0-rc5
+## Before the first release
 
-The server does not build against it. Until then the workflows use an older QuitLock (`QUITLOCK_REF`), and a phone on 1.0.0-rc5 is only partly understood:
+In this order, since each needs the one before:
 
-- **Connecting over Wi-Fi** (`connect.wifi`). The settings page does not show it, and the editor leaves it out of what it suggests. From reading the code: accepting a suggestion would then turn Wi-Fi off on a phone that has it on. Needs a field in `ChangePages.kt` and words in `ConfigWords.kt`.
-- **Apps with a VPN** (the reason `vpn` for a suspended app). Needs words in `EventWords.kt`.
-- **The screen lock as the owner's approval.** The history shows the bare name `screen_lock`, and an approval given that way like any other. Needs words in `EventWords.kt`, the same as in QuitLock's app.
+1. Release QuitLock with its branch `feat/publish-core`, and publish its library: `cargo publish -p quitlock-core`, in its `desktop/`.
+2. Here, delete `[patch.crates-io]` and its two lines from `Cargo.toml`, name that version of `quitlock-core` there, and run `cargo build`. CI passes only from then on: it has no QuitLock beside it, and it takes the simulated phone from the release with the same version.
+3. Delete what [Development](development.md#building) says is only until then, the note at the top of the [README](../README.md), and this part.
+4. [Release](development.md#releasing) it. GitHub keeps a new image private: on the package's page, set it to public.
 
-Then move `QUITLOCK_REF` in `ci.yml` and `image.yml`, and the checkout in the README, to a QuitLock that has all three. The simulated phone already needs one (`SimPhone.kt` takes a proof), so push them together: with the old `QUITLOCK_REF` the build fails.
+After that, `release.yml` could publish to crates.io as well, without a stored password. crates.io allows that only for a crate that exists.

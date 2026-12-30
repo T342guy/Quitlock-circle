@@ -6,11 +6,11 @@ QuitLock's Android app can join a group in every version after 1.0.0-rc4. QuitLo
 
 | In QuitLock | What |
 |---|---|
-| `android/circle` | The messages, the link key, the inbox and its checks, with no Android or server code. Here it is `:protocol` |
+| `android/circle` | The messages, the link key, the inbox and its checks, with no Android or server code |
 | `android/app`: `Circle.kt`, `CircleStore.kt`, `CircleTransport.kt` | What the app supplies to `PhoneLink`: what it says of itself, storage, and the one place that opens a connection |
 | `android/app`: `GroupActivity.kt`, `GroupViews.kt` | **Join a group** and **Your group** |
 
-The simulated phone (`simphone/`) uses the same `PhoneLink`, so a test with it is a test of the phone's rules. It is not a test of the app: that has its own, in QuitLock's `GroupTest.kt`.
+The [simulated phone](development.md#the-simulated-phone), QuitLock's `android/simphone`, uses the same `PhoneLink`, so a test with it is a test of the phone's rules. It is not a test of the app: that has its own, in QuitLock's `GroupTest.kt`.
 
 ## What a server can count on
 
